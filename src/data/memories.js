@@ -15,8 +15,8 @@ const memories = [
   {
     id: 1,
     image: asset('4-12.jpg'),
-    caption: '4-12 — Where it all began',
-    date: '4-12-2025',
+    caption: 'A little 4 December memory',
+    date: '4 Dec 2025',
     chapter: 'intro',
     layout: 'polaroid',
     rotation: -3,
@@ -65,7 +65,7 @@ const memories = [
     description: 'Trying to act cool on our first meetup',
   },
 
-  // Chapter 3 - First Memories (7 photos)
+  // Chapter 3 - First Memories (5 photos)
   {
     id: 6,
     image: asset('2nd_day.jpeg'),
@@ -110,8 +110,8 @@ const memories = [
     id: 10,
     image: asset('first-kiss-location.jpeg'),
     caption: 'Our first kiss spot',
-    date: 'Unforgettable',
-    chapter: 'first-memories',
+    date: '',
+    chapter: 'first-kiss',
     layout: 'polaroid',
     rotation: -2,
     description: 'A place that will always mean everything',
@@ -120,8 +120,8 @@ const memories = [
     id: 11,
     image: asset('kiss.jpeg'),
     caption: 'Sweetest moment',
-    date: 'Always',
-    chapter: 'first-memories',
+    date: '',
+    chapter: 'first-kiss',
     layout: 'pinned',
     rotation: 1,
     description: 'A quiet, unforgettable moment',
@@ -316,7 +316,7 @@ const memories = [
     id: 30,
     image: asset('us_happy.jpg'),
     caption: 'Pure happiness',
-    date: '4-12-2026',
+    date: '4 Dec 2026',
     chapter: 'timeline',
     layout: 'polaroid',
     rotation: -1,
@@ -370,14 +370,14 @@ const memories = [
   { id: 74, image: asset('us-in-shadow.jpeg'), caption: 'Silhouettes of us', date: 'Evening', chapter: 'photo-wall', layout: 'filmstrip', rotation: 2, description: '' },
   { id: 75, image: asset('us-in-white.jpeg'), caption: 'Matching in white', date: 'Us', chapter: 'photo-wall', layout: 'polaroid', rotation: -3, description: '' },
   { id: 76, image: asset('usholi.jpeg'), caption: 'Holi colours on us', date: 'Holi', chapter: 'photo-wall', layout: 'polaroid', rotation: 1, description: '' },
-  { id: 77, image: asset('1 shape collage.jpg'), caption: 'Our little collage', date: '4-12-2026', chapter: 'photo-wall', layout: 'polaroid', rotation: -1, description: '' },
+  { id: 77, image: asset('1 shape collage.jpg'), caption: 'Our little collage', date: '4 Dec 2026', chapter: 'photo-wall', layout: 'polaroid', rotation: -1, description: '' },
 
   // Chapter 10 - Finale
   {
     id: 78,
     image: asset('heart-shape-collage.jpg'),
     caption: 'Forever & always',
-    date: '4-12-2026',
+    date: '4 Dec 2026',
     chapter: 'finale',
     layout: 'polaroid',
     rotation: 0,

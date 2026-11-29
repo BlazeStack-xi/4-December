@@ -23,7 +23,7 @@ export default function PageNavigation({
 
   return (
     <>
-      <header className="new-book-header">
+      <header className="new-book-header paper-texture">
         <motion.button
           className="new-nav-action"
           onClick={onOpenChapters}
@@ -64,7 +64,7 @@ export default function PageNavigation({
 
       <nav className="new-page-controls" aria-label="Page navigation">
         <motion.button
-          className="new-turn-button"
+          className="new-turn-button paper-texture"
           onClick={onPrev}
           disabled={isFirstPage}
           whileHover={!isFirstPage ? { x: -4 } : {}}
@@ -75,7 +75,7 @@ export default function PageNavigation({
         </motion.button>
 
         <motion.button
-          className="new-turn-button"
+          className="new-turn-button paper-texture"
           onClick={onNext}
           disabled={isLastPage}
           whileHover={!isLastPage ? { x: 4 } : {}}

@@ -58,7 +58,7 @@ export default function PageChaos({ onPhotoClick }) {
             className="text-xs tracking-[0.2em] uppercase mb-1"
             style={{ fontFamily: 'var(--font-sans)', color: 'var(--soft-brown)' }}
           >
-            Chapter Six
+            Chapter Eight
           </p>
           <h2
             className="text-2xl sm:text-3xl mb-1 flex items-center justify-center gap-2"

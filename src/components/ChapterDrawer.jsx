@@ -148,7 +148,7 @@ export default function ChapterDrawer({ isOpen, onClose, currentPage, isDesktop,
                 className="text-xs"
                 style={{ fontFamily: 'var(--font-handwritten)', color: 'var(--soft-brown)' }}
               >
-                Our Little Book — 4-12-2025 to 4-12-2026 ♡
+                Our Little Book — 4 Dec 2025 to 4 Dec 2026 ♡
               </p>
             </div>
           </motion.aside>

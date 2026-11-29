@@ -21,7 +21,7 @@ export default function PageBeginning({ onPhotoClick }) {
   return (
     <div className="mobile-page scrapbook-page paper-texture">
       <motion.div
-        className="min-h-full px-4 py-6 sm:px-8 sm:py-8 relative"
+        className="min-h-full px-4 py-5 sm:px-8 sm:py-7 relative"
         variants={stagger}
         initial="hidden"
         animate="show"
@@ -30,7 +30,7 @@ export default function PageBeginning({ onPhotoClick }) {
         <div className="washi-tape top-2 left-6 right-16 sm:left-12 sm:right-28" />
 
         {/* Chapter Title */}
-        <motion.div className="text-center mb-4 mt-2" variants={fadeUp}>
+        <motion.div className="text-center mb-3 mt-2" variants={fadeUp}>
           <div className="inline-flex items-center gap-1 text-[11px] tracking-[0.2em] uppercase text-[var(--soft-brown)] font-medium mb-1">
             <Sparkles size={11} className="text-[var(--dusty-rose)]" />
             <span>Chapter Two</span>
@@ -50,7 +50,7 @@ export default function PageBeginning({ onPhotoClick }) {
 
         {/* Description */}
         <motion.p
-          className="text-center max-w-sm sm:max-w-md mx-auto mb-6 leading-relaxed px-2"
+          className="text-center max-w-sm sm:max-w-md mx-auto mb-3 leading-relaxed px-2"
           style={{
             fontFamily: 'var(--font-handwritten)',
             color: 'var(--dark-ink)',
@@ -63,12 +63,12 @@ export default function PageBeginning({ onPhotoClick }) {
         </motion.p>
 
         {/* Photo Arrangement */}
-        <div className="relative max-w-md mx-auto space-y-4">
+        <div className="relative max-w-md mx-auto space-y-3">
           {/* Main Photo - 1st Day */}
           {photos[0] && (
             <motion.div
               className="relative mx-auto"
-              style={{ maxWidth: 240 }}
+              style={{ maxWidth: 205 }}
               variants={fadeUp}
             >
               <Photo
@@ -77,7 +77,7 @@ export default function PageBeginning({ onPhotoClick }) {
                 date={photos[0].date}
                 rotation={-2}
                 layout="tape"
-                aspectRatio="3/4"
+                aspectRatio="4/3"
                 priority={true}
                 onClick={() => onPhotoClick(photos, 0)}
               />
@@ -94,7 +94,7 @@ export default function PageBeginning({ onPhotoClick }) {
                   date={photos[1].date}
                   rotation={2.5}
                   layout="polaroid"
-                  aspectRatio="3/4"
+                  aspectRatio="1/1"
                   onClick={() => onPhotoClick(photos, 1)}
                 />
               </div>
@@ -107,7 +107,7 @@ export default function PageBeginning({ onPhotoClick }) {
                   date={photos[2].date}
                   rotation={-2.5}
                   layout="polaroid"
-                  aspectRatio="3/4"
+                  aspectRatio="1/1"
                   onClick={() => onPhotoClick(photos, 2)}
                 />
               </div>
@@ -118,7 +118,7 @@ export default function PageBeginning({ onPhotoClick }) {
           {photos[3] && (
             <motion.div
               className="mx-auto"
-              style={{ maxWidth: 210 }}
+              style={{ maxWidth: 185 }}
               variants={fadeUp}
             >
               <Photo
@@ -135,7 +135,7 @@ export default function PageBeginning({ onPhotoClick }) {
         </div>
 
         {/* Bottom Doodle */}
-        <motion.div className="flex justify-center items-center gap-2 mt-6 opacity-40" variants={fadeUp}>
+        <motion.div className="flex justify-center items-center gap-2 mt-4 opacity-40" variants={fadeUp}>
           <div className="w-8 h-[1px] bg-[var(--dusty-rose)]" />
           <Heart size={14} className="text-[var(--dusty-rose)]" fill="currentColor" />
           <div className="w-8 h-[1px] bg-[var(--dusty-rose)]" />

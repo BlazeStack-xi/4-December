@@ -2,21 +2,25 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { lazy, Suspense } from 'react';
 import { ArrowUpRight, Heart, Sparkles } from 'lucide-react';
 import { coverMessages } from '../data/messages';
+import { getMemoriesByChapter } from '../data/memories';
 
-const IndianRangoliScene = lazy(() => import('./IndianRangoliScene'));
+const RomanticPetalScene = lazy(() => import('./RomanticPetalScene'));
 
-const stars = [
-  [8, 18, 3], [14, 74, 2], [21, 38, 2], [29, 11, 2], [36, 88, 3],
-  [43, 25, 2], [55, 8, 3], [61, 83, 2], [70, 19, 2], [78, 66, 3],
-  [86, 31, 2], [91, 82, 2], [95, 12, 3], [18, 91, 2], [82, 92, 2],
+const petals = [
+  [8, 18, 7], [14, 74, 5], [21, 38, 5], [29, 11, 6], [36, 88, 7],
+  [43, 25, 5], [55, 8, 7], [61, 83, 5], [70, 19, 5], [78, 66, 7],
+  [86, 31, 5], [91, 82, 5], [95, 12, 7], [18, 91, 5], [82, 92, 5],
 ];
 
 export default function BookCover({ onOpen, isOpen }) {
+  const coverPhoto = getMemoriesByChapter('beginning')
+    .find((memory) => memory.caption === 'First meet selfie');
+
   return (
     <AnimatePresence mode="wait">
       {!isOpen && (
         <motion.section
-          className="new-cover-stage"
+          className="new-cover-stage paper-texture"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.08, filter: 'blur(12px)' }}
@@ -25,16 +29,16 @@ export default function BookCover({ onOpen, isOpen }) {
           <div className="cover-grain" />
           <div className="cover-aura" />
           <Suspense fallback={null}>
-            <IndianRangoliScene />
+            <RomanticPetalScene />
           </Suspense>
 
-          {stars.map(([left, top, size], i) => (
+          {petals.map(([left, top, size], i) => (
             <motion.span
               key={i}
-              className="cover-star"
+              className="cover-petal"
               style={{ left: `${left}%`, top: `${top}%`, width: size, height: size }}
-              animate={{ opacity: [0.15, 0.9, 0.15], scale: [0.7, 1.35, 0.7] }}
-              transition={{ duration: 2.8 + (i % 5), repeat: Infinity, delay: i * 0.12 }}
+              animate={{ opacity: [0.18, 0.72, 0.18], y: [0, 24, 0], rotate: [-16, 24, -16] }}
+              transition={{ duration: 4.2 + (i % 5), repeat: Infinity, delay: i * 0.18 }}
             />
           ))}
 
@@ -44,7 +48,7 @@ export default function BookCover({ onOpen, isOpen }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.7 }}
           >
-            <span>4 — 12</span>
+            <span>4 Dec</span>
             <i />
             <span>Hamari kahaani</span>
           </motion.div>
@@ -65,7 +69,7 @@ export default function BookCover({ onOpen, isOpen }) {
             >
               <div className="book-edge-pages" />
               <div className="book-spine">
-                <span>4 • 12</span>
+                <span>4 Dec</span>
                 <div className="spine-stitched" />
                 <span className="spine-year">25—26</span>
               </div>
@@ -73,14 +77,22 @@ export default function BookCover({ onOpen, isOpen }) {
               <div className="book-front">
                 <div className="cover-frame outer" />
                 <div className="cover-frame inner" />
-                <div className="cover-arch">
-                  <motion.div
-                    className="cover-heart"
-                    animate={{ scale: [1, 1.08, 1] }}
-                    transition={{ duration: 2.4, repeat: Infinity }}
+                <div className="cover-photo-card">
+                  {coverPhoto?.image && (
+                    <img
+                      className="cover-photo"
+                      src={coverPhoto.image}
+                      alt="Shikhu and Gigi sharing their first-meet selfie"
+                    />
+                  )}
+                  <span className="cover-photo-caption">my favourite hello</span>
+                  <motion.span
+                    className="cover-photo-heart"
+                    animate={{ scale: [1, 1.12, 1], rotate: [-8, 4, -8] }}
+                    transition={{ duration: 2.8, repeat: Infinity }}
                   >
-                    <Heart size={29} fill="currentColor" strokeWidth={1.2} />
-                  </motion.div>
+                    <Heart size={15} fill="currentColor" />
+                  </motion.span>
                 </div>
 
                 <motion.div
@@ -102,6 +114,7 @@ export default function BookCover({ onOpen, isOpen }) {
                     <span />
                   </div>
                   <p className="cover-date">{coverMessages.date}</p>
+                  <p className="cover-edition">OUR FIRST YEAR · AND FOREVER AFTER</p>
                 </motion.div>
 
                 <motion.div

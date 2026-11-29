@@ -31,7 +31,7 @@ export default function PageFinale({ onRestart, onPhotoClick }) {
         <motion.div className="text-center mb-4" variants={fadeUp}>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full gold-badge text-xs font-semibold tracking-wider uppercase mb-2">
             <Sparkles size={12} className="text-[#C89D56]" />
-            <span>4 • 12 • Forever Chapter</span>
+            <span>4 Dec • Forever Chapter</span>
             <Sparkles size={12} className="text-[#C89D56]" />
           </div>
           <h2
@@ -52,7 +52,7 @@ export default function PageFinale({ onRestart, onPhotoClick }) {
             <div className="tape tape-corner-right" />
 
             <div
-              className="bg-white p-2.5 rounded-[2px]"
+              className="paper-texture bg-white p-2.5 rounded-[2px]"
               style={{
                 boxShadow: '0 12px 36px rgba(60, 48, 45, 0.2), 0 2px 6px rgba(60, 48, 45, 0.08)',
               }}
@@ -60,7 +60,7 @@ export default function PageFinale({ onRestart, onPhotoClick }) {
               <Photo
                 src={finalePhoto.image}
                 caption={finalePhoto.caption}
-                date="4-12-2026"
+                date="4 Dec 2026"
                 rotation={0}
                 layout="polaroid"
                 aspectRatio="natural"

@@ -165,7 +165,7 @@ export default function MusicPlayer() {
       {/* Main Play/Pause Button */}
       <motion.button
         onClick={togglePlay}
-        className="h-10 px-3.5 rounded-full flex items-center gap-2 cursor-pointer shadow-md"
+        className="paper-texture h-10 px-3.5 rounded-full flex items-center gap-2 cursor-pointer shadow-md"
         style={{
           background: 'rgba(255, 249, 240, 0.95)',
           border: '1px solid rgba(139, 117, 103, 0.22)',

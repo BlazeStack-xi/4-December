@@ -19,13 +19,13 @@ export default function PageFirstMemories({ onPhotoClick }) {
   return (
     <div className="mobile-page scrapbook-page paper-texture">
       <motion.div
-        className="min-h-full px-4 py-6 sm:px-8 sm:py-8 relative"
+        className="min-h-full px-4 py-5 sm:px-8 sm:py-7 relative"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
         {/* Header */}
-        <motion.div className="text-center mb-6" variants={fadeUp}>
+        <motion.div className="text-center mb-4" variants={fadeUp}>
           <div className="inline-flex items-center gap-1 text-[11px] tracking-[0.2em] uppercase text-[var(--soft-brown)] font-medium mb-1">
             <Sparkles size={11} className="text-[var(--dusty-rose)]" />
             <span>Chapter Three</span>
@@ -46,7 +46,7 @@ export default function PageFirstMemories({ onPhotoClick }) {
         </motion.div>
 
         {/* Dynamic collage grid */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-md mx-auto items-start">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 max-w-md mx-auto items-start">
           {photos.map((photo, i) => {
             // Give specific layouts based on index
             const isFullWidth = i === 2 || i === 5;
@@ -73,7 +73,7 @@ export default function PageFirstMemories({ onPhotoClick }) {
         </div>
 
         {/* Bottom Note */}
-        <motion.div className="text-center mt-6 opacity-60" variants={fadeUp}>
+        <motion.div className="text-center mt-4 opacity-60" variants={fadeUp}>
           <p
             className="inline-flex items-center gap-1 text-sm"
             style={{ fontFamily: 'var(--font-handwritten)', color: 'var(--soft-brown)' }}

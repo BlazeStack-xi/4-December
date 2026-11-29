@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Heart, Calendar, Sparkles } from 'lucide-react';
+import { Heart, Sparkles } from 'lucide-react';
 import Photo from '../Photo';
 import { getMemoriesByChapter } from '../../data/memories';
 import { memoryCounter } from '../../data/messages';
@@ -20,16 +20,16 @@ export default function PageTimeline({ onPhotoClick }) {
   return (
     <div className="mobile-page scrapbook-page paper-texture">
       <motion.div
-        className="min-h-full px-4 py-6 sm:px-8 sm:py-8 relative"
+        className="min-h-full px-4 py-5 sm:px-8 sm:py-7 relative"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
         {/* Header */}
-        <motion.div className="text-center mb-6" variants={fadeUp}>
+        <motion.div className="text-center mb-4" variants={fadeUp}>
           <div className="inline-flex items-center gap-1 text-[11px] tracking-[0.2em] uppercase text-[var(--soft-brown)] font-medium mb-1">
             <Sparkles size={11} className="text-[var(--dusty-rose)]" />
-            <span>Chapter Seven</span>
+            <span>Chapter Nine</span>
             <Sparkles size={11} className="text-[var(--dusty-rose)]" />
           </div>
           <h2
@@ -42,13 +42,13 @@ export default function PageTimeline({ onPhotoClick }) {
             className="text-xs sm:text-sm font-medium tracking-wide text-[var(--gold-accent)]"
             style={{ fontFamily: 'var(--font-sans)' }}
           >
-            4-12-2025  —  4-12-2026  •  Happy Anniversary
+            4 Dec 2025  —  4 Dec 2026  •  Happy Anniversary
           </p>
         </motion.div>
 
         {/* Memory Counter Card */}
         <motion.div
-          className="max-w-xs mx-auto mb-8 p-3 rounded-xl bg-white/70 border border-[#C89D56]/30 shadow-sm flex items-center justify-around text-center"
+          className="paper-texture max-w-xs mx-auto mb-4 p-2.5 rounded-xl bg-white/70 border border-[#C89D56]/30 shadow-sm flex items-center justify-around text-center"
           variants={fadeUp}
         >
           <div>
@@ -73,11 +73,10 @@ export default function PageTimeline({ onPhotoClick }) {
           </div>
         </motion.div>
 
-        {/* Vertical Timeline */}
-        <div className="relative max-w-sm mx-auto pl-2">
-          {/* Timeline center line */}
+        {/* Keepsake timeline */}
+        <div className="relative max-w-sm mx-auto space-y-2.5 pl-5">
           <div
-            className="absolute left-6 top-2 bottom-4 w-[2px]"
+            className="absolute left-[9px] top-3 bottom-3 w-[2px]"
             style={{
               background: 'linear-gradient(180deg, var(--dusty-rose) 0%, var(--gold-accent) 50%, var(--deep-wine) 100%)',
               opacity: 0.4,
@@ -90,54 +89,74 @@ export default function PageTimeline({ onPhotoClick }) {
             return (
               <motion.div
                 key={photo.id}
-                className="relative flex items-start gap-4 mb-7"
+                className="relative"
                 variants={fadeUp}
               >
-                {/* Milestone Node */}
-                <div className="relative z-10 flex-shrink-0 mt-1">
-                  <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center shadow-sm ${
-                      isAnniversary ? 'gold-badge' : 'bg-[var(--warm-cream)] border-2 border-[var(--dusty-rose)]'
-                    }`}
-                  >
-                    {isAnniversary ? (
-                      <Heart size={14} className="text-[#6D3B4C]" fill="currentColor" />
-                    ) : (
-                      <Calendar size={13} className="text-[var(--deep-wine)]" />
-                    )}
-                  </div>
+                <div
+                  className="absolute -left-[21px] top-3 z-10 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#fffaf1] shadow-sm"
+                  style={{ background: isAnniversary ? 'var(--gold-light)' : 'var(--muted-blush)' }}
+                >
+                  {isAnniversary ? (
+                    <Heart size={10} className="text-[var(--deep-wine)]" fill="currentColor" />
+                  ) : (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--deep-wine)]" />
+                  )}
                 </div>
 
-                {/* Milestone Details */}
-                <div className="flex-1 pt-0.5">
-                  <span
-                    className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-medium tracking-wider uppercase mb-1.5 ${
-                      isAnniversary ? 'gold-badge font-semibold' : 'bg-black/5 text-[var(--soft-brown)]'
-                    }`}
-                    style={{ fontFamily: 'var(--font-sans)' }}
-                  >
-                    {photo.date}
-                  </span>
-
-                  <div style={{ maxWidth: 220 }}>
+                <div
+                  className="paper-texture flex items-center gap-3 rounded-xl border p-2.5"
+                  style={{
+                    background: isAnniversary ? 'linear-gradient(135deg, #fff9eb, #f3e5c9)' : 'rgba(255, 252, 246, .88)',
+                    borderColor: isAnniversary ? 'rgba(200, 157, 86, .48)' : 'rgba(139, 117, 103, .18)',
+                    boxShadow: '0 4px 12px rgba(60, 48, 45, .075)',
+                  }}
+                >
+                  <div className="w-[82px] flex-shrink-0">
                     <Photo
                       src={photo.image}
+                      alt={photo.caption}
                       caption={photo.caption}
-                      rotation={i % 2 === 0 ? -2 : 2}
-                      layout="polaroid"
-                      aspectRatio="3/4"
+                      rotation={i % 2 === 0 ? -1.5 : 1.5}
+                      layout={i % 2 === 0 ? 'tape' : 'polaroid'}
+                      aspectRatio="1/1"
+                      showCaption={false}
+                      showDate={false}
                       onClick={() => onPhotoClick(photos, i)}
                     />
                   </div>
 
-                  {photo.description && (
-                    <p
-                      className="mt-1.5 text-sm leading-relaxed"
-                      style={{ fontFamily: 'var(--font-handwritten)', color: 'var(--dark-ink)', opacity: 0.85 }}
+                  <div className="min-w-0 flex-1 py-0.5">
+                    <span
+                      className="inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide"
+                      style={{
+                        background: isAnniversary ? 'rgba(200, 157, 86, .2)' : 'rgba(109, 59, 76, .07)',
+                        color: 'var(--deep-wine)',
+                      }}
                     >
-                      {photo.description}
+                      {isAnniversary && <Heart size={10} fill="currentColor" />}
+                      {photo.date}
+                    </span>
+                    <p
+                      className="mt-1 text-[15px] leading-tight"
+                      style={{ fontFamily: 'var(--font-serif)', color: 'var(--deep-wine)' }}
+                    >
+                      {photo.caption}
                     </p>
-                  )}
+                    {photo.description && (
+                      <p
+                        className="mt-1 text-sm leading-snug text-[#594a42]"
+                        style={{
+                          fontFamily: 'var(--font-handwritten)',
+                          display: '-webkit-box',
+                          WebkitBoxOrient: 'vertical',
+                          WebkitLineClamp: 2,
+                          overflow: 'hidden',
+                        }}
+                      >
+                        {photo.description}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             );

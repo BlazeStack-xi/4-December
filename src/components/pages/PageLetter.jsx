@@ -28,7 +28,7 @@ export default function PageLetter() {
         <motion.div className="w-full max-w-full text-center mb-4" variants={fadeUp}>
           <div className="inline-flex items-center gap-1 text-[11px] tracking-[0.2em] uppercase text-[var(--soft-brown)] font-medium mb-1">
             <Sparkles size={11} className="text-[var(--dusty-rose)]" />
-            <span>Chapter Eight</span>
+            <span>Chapter Ten</span>
             <Sparkles size={11} className="text-[var(--dusty-rose)]" />
           </div>
           <h2
@@ -41,7 +41,7 @@ export default function PageLetter() {
             className="text-xs sm:text-sm"
             style={{ fontFamily: 'var(--font-handwritten)', color: 'var(--soft-brown)' }}
           >
-            Written for 4-12-2025 → 4-12-2026 • With all my love ♡
+            Written for 4 Dec 2025 → 4 Dec 2026 • With all my love ♡
           </p>
         </motion.div>
 
@@ -112,7 +112,7 @@ export default function PageLetter() {
                   className="text-xs uppercase tracking-widest text-[var(--gold-accent)] font-medium"
                   style={{ fontFamily: 'var(--font-sans)' }}
                 >
-                  4-12-2025  —  4-12-2026
+                  4 Dec 2025  —  4 Dec 2026
                 </span>
                 <Heart size={14} className="text-[var(--dusty-rose)]" fill="currentColor" />
               </div>

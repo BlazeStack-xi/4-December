@@ -53,7 +53,7 @@ export default function Photo({
   const renderDateBadge = () =>
     showDate && date ? (
       <span
-        className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] tracking-wider font-medium"
+        className="paper-texture inline-flex items-center px-3 py-1 rounded-full text-[11px] leading-none tracking-wider font-medium"
         style={{
           fontFamily: 'var(--font-sans)',
           background: 'rgba(244, 218, 221, 0.9)',
@@ -172,7 +172,7 @@ export default function Photo({
           }}
         />
         <div
-          className="bg-white p-2 rounded-[2px]"
+          className="photo-paper-mat bg-white p-2 rounded-[2px]"
           style={{ boxShadow: '0 4px 16px rgba(60,48,45,0.12), 0 1px 3px rgba(60,48,45,0.06)' }}
         >
           <div style={isNatural ? undefined : { aspectRatio: aspectRatio || '4/3' }}>
@@ -203,7 +203,7 @@ export default function Photo({
       >
         <div className="tape tape-top" />
         <div
-          className="bg-white p-2 rounded-[2px]"
+          className="photo-paper-mat bg-white p-2 rounded-[2px]"
           style={{ boxShadow: '0 4px 14px rgba(60,48,45,0.1)' }}
         >
           <div style={isNatural ? undefined : { aspectRatio: aspectRatio || '4/3' }}>
@@ -233,7 +233,7 @@ export default function Photo({
         onClick={onClick}
       >
         <div
-          className="p-2.5 bg-white rounded-[2px]"
+          className="photo-paper-mat p-2.5 bg-white rounded-[2px]"
           style={{
             border: '2px dashed var(--dusty-rose)',
             boxShadow: '0 4px 14px rgba(60,48,45,0.1)',

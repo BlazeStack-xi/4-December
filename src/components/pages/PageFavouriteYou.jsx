@@ -40,7 +40,7 @@ export default function PageFavouriteYou() {
             className="text-xs tracking-[0.2em] uppercase mb-1 font-medium text-[var(--soft-brown)]"
             style={{ fontFamily: 'var(--font-sans)' }}
           >
-            Chapter Four
+            Chapter Six
           </p>
           <h2
             className="text-2xl sm:text-3xl mb-1.5"
@@ -61,7 +61,7 @@ export default function PageFavouriteYou() {
           {favouriteThings.map((thing, i) => (
             <motion.button
               key={thing.id}
-              className="cursor-pointer text-left"
+              className="paper-texture cursor-pointer text-left"
               variants={popIn}
               onClick={() => setSelectedNote(thing)}
               whileHover={{ scale: 1.05, rotate: 0, y: -4 }}

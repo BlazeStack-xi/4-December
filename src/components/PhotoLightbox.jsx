@@ -88,7 +88,7 @@ export default function PhotoLightbox({ photos, initialIndex = 0, isOpen, onClos
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
-              className="relative z-40 max-w-[90vw] max-h-[85vh] flex flex-col items-center"
+              className="paper-texture photo-lightbox-mat relative z-40 max-w-[90vw] max-h-[85vh] flex flex-col items-center"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
@@ -97,12 +97,12 @@ export default function PhotoLightbox({ photos, initialIndex = 0, isOpen, onClos
               <img
                 src={current.image}
                 alt={current.caption || ''}
-                className="max-w-full max-h-[75vh] object-contain rounded shadow-2xl"
+                className="max-w-full max-h-[75vh] object-contain rounded-sm shadow-sm"
                 draggable={false}
               />
               {current.caption && (
                 <motion.p
-                  className="mt-4 text-white/80 text-center px-4"
+                  className="mt-4 text-[var(--dark-ink)] text-center px-4"
                   style={{ fontFamily: 'var(--font-handwritten)', fontSize: '1.2rem' }}
                   initial={{ y: 10, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
@@ -110,7 +110,7 @@ export default function PhotoLightbox({ photos, initialIndex = 0, isOpen, onClos
                 >
                   {current.caption}
                   {current.date && (
-                    <span className="block text-white/40 text-sm mt-1" style={{ fontFamily: 'var(--font-sans)' }}>
+                    <span className="block text-[var(--soft-brown)] text-sm mt-1" style={{ fontFamily: 'var(--font-sans)' }}>
                       {current.date}
                     </span>
                   )}

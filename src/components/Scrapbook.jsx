@@ -19,6 +19,16 @@ import PageTimeline from './pages/PageTimeline';
 import PageLetter from './pages/PageLetter';
 import PagePhotoWall from './pages/PagePhotoWall';
 import PageFinale from './pages/PageFinale';
+import PageScrapbookCollage from './pages/PageScrapbookCollage';
+import PageTogether from './pages/PageTogether';
+import PageCalendar from './pages/PageCalendar';
+import PageFirstKiss from './pages/PageFirstKiss';
+import PageKeepsakePages from './pages/PageKeepsakePages';
+import PageInCaseForgot from './pages/PageInCaseForgot';
+import PageTicTacToe from './pages/PageTicTacToe';
+import PageNotification from './pages/PageNotification';
+import PageMaze from './pages/PageMaze';
+import PagePullNotes from './pages/PagePullNotes';
 
 const spreadVariants = {
   enter: (direction) => ({
@@ -187,6 +197,30 @@ export default function Scrapbook({ onClose }) {
         return <PageLetter />;
       case 'photo-wall':
         return <PagePhotoWall {...props} />;
+      case 'photo-collage':
+        return <PageScrapbookCollage {...props} />;
+      case 'together':
+        return <PageTogether />;
+      case 'calendar':
+        return <PageCalendar />;
+      case 'first-kiss':
+        return <PageFirstKiss {...props} />;
+      case 'in-case':
+        return <PageInCaseForgot {...props} />;
+      case 'tic-tac-toe':
+        return <PageTicTacToe />;
+      case 'notification':
+        return <PageNotification />;
+      case 'maze':
+        return <PageMaze />;
+      case 'pull-notes':
+        return <PagePullNotes />;
+      case 'love-search':
+      case 'complete-me':
+      case 'word-search':
+      case 'gigi-dictionary':
+      case 'love-recipe':
+        return <PageKeepsakePages type={chapter.id} />;
       case 'finale':
         return <PageFinale onRestart={onClose} {...props} />;
       default:

@@ -34,7 +34,7 @@ export default function PageIntro({ onPhotoClick }) {
         <motion.div className="mb-4" variants={fadeUp}>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full gold-badge text-xs font-medium tracking-wider uppercase">
             <Sparkles size={12} className="text-[#C89D56]" />
-            <span>4 • 12 • Anniversary Chapter</span>
+            <span>4 Dec • Anniversary Chapter</span>
             <Sparkles size={12} className="text-[#C89D56]" />
           </div>
         </motion.div>
@@ -68,7 +68,7 @@ export default function PageIntro({ onPhotoClick }) {
           <div className="w-12 h-[1px] bg-[var(--dusty-rose)]" />
         </motion.div>
 
-        {/* Centerpiece 4-12 Photo with Double Washi Tape & Natural Aspect Ratio */}
+        {/* Centerpiece anniversary photo with Double Washi Tape & Natural Aspect Ratio */}
         {photo && (
           <motion.div
             className="relative mb-6 w-full max-w-[340px] sm:max-w-[420px]"
@@ -79,7 +79,7 @@ export default function PageIntro({ onPhotoClick }) {
             <div className="tape tape-corner-right" />
 
             <div
-              className="bg-white p-2.5 sm:p-3 rounded-[3px]"
+              className="paper-texture bg-white p-2.5 sm:p-3 rounded-[3px]"
               style={{
                 boxShadow:
                   '0 10px 30px rgba(60, 48, 45, 0.16), 0 2px 6px rgba(60, 48, 45, 0.08)',
@@ -88,7 +88,7 @@ export default function PageIntro({ onPhotoClick }) {
               <Photo
                 src={photo.image}
                 caption={photo.caption}
-                date="4-12-2025"
+                date="4 Dec 2025"
                 rotation={-0.5}
                 layout="polaroid"
                 aspectRatio="natural"
